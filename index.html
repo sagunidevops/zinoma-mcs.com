@@ -3,247 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Zinoma Management Consultancies: strategy, commercial management and business development for the creative industries and digital media sector. Based in Dubai, UAE." />
+  <meta name="description" content="Zinoma Management Consultancies: commercial strategy for creative businesses. Strategy, partnerships, and operations for entertainment, media, and creative companies." />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Zinoma Management Consultancies" />
-  <meta property="og:description" content="Strategy and commercial consultancy for the creative industries and digital media sector." />
+  <meta property="og:description" content="Commercial strategy for creative businesses." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://zinoma-mcs.com" />
   <title>Zinoma Management Consultancies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    /* ── PAGE-SPECIFIC ── */
-    section { padding: clamp(5rem, 10vw, 9rem) 0; }
-
-    .section-head {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-      margin-bottom: clamp(3rem, 6vw, 5rem);
-    }
-
-    /* HERO */
-    #home {
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding-top: var(--nav-h);
-      padding-bottom: clamp(3rem, 8vw, 6rem);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 80% 30%, rgba(200,169,106,0.055) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(200,169,106,0.03) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .hero-grid {
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(200,169,106,0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(200,169,106,0.07) 1px, transparent 1px);
-      background-size: 80px 80px;
-      pointer-events: none;
-      mask-image: linear-gradient(to bottom, transparent 10%, black 40%, black 70%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 10%, black 40%, black 70%, transparent 100%);
-    }
-    .hero-inner {
-      position: relative; z-index: 1;
-      padding: 0 var(--pad);
-      max-width: var(--max);
-      margin: 0 auto;
-      width: 100%;
-    }
-    .hero-eyebrow {
-      display: flex; align-items: center; gap: 1rem;
-      margin-bottom: 2.5rem;
-      animation: fadeIn 1s ease both;
-    }
-    .hero-eyebrow-line { width: 40px; height: 0.5px; background: var(--gold); opacity: 0.6; }
-    .hero-headline { animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.15s both; margin-bottom: 2.5rem; }
-    .hero-sub {
-      max-width: 520px;
-      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
-      color: var(--paper-dim);
-      animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.3s both;
-      margin-bottom: 3rem;
-    }
-    .hero-actions {
-      display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
-      animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.45s both;
-    }
-    .hero-stat-row {
-      display: flex; gap: clamp(2rem, 5vw, 5rem);
-      margin-top: 6rem; padding-top: 2rem;
-      border-top: 0.5px solid var(--border);
-      animation: fadeIn 1.2s ease 0.7s both;
-    }
-    .hero-stat h3 {
-      font-family: var(--serif);
-      font-size: clamp(1.8rem, 3vw, 2.4rem);
-      font-weight: 300; color: var(--gold);
-    }
-    .hero-stat p { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper-mute); }
-
-    /* MARQUEE */
-    .marquee-strip {
-      background: var(--ink-light);
-      border-top: 0.5px solid var(--border);
-      border-bottom: 0.5px solid var(--border);
-      padding: 1rem 0; overflow: hidden; white-space: nowrap;
-    }
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .marquee-inner { display: inline-flex; animation: marquee 28s linear infinite; }
-    .marquee-item {
-      display: inline-flex; align-items: center; gap: 1.4rem; padding: 0 1.4rem;
-      font-size: 0.72rem; font-weight: 400; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--paper-mute);
-    }
-    .marquee-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gold); opacity: 0.5; flex-shrink: 0; }
-
-    /* SERVICES */
-    #services { background: var(--ink-mid); }
-    .services-layout {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 1px; background: var(--border);
-    }
-    .service-card {
-      background: var(--ink-mid);
-      padding: clamp(2rem, 4vw, 3rem);
-      position: relative; overflow: hidden;
-      transition: background 0.3s;
-    }
-    .service-card::before {
-      content: ''; position: absolute; top: 0; left: 0;
-      width: 2px; height: 0; background: var(--gold);
-      transition: height 0.4s cubic-bezier(0.16,1,0.3,1);
-    }
-    .service-card:hover { background: var(--ink-light); }
-    .service-card:hover::before { height: 100%; }
-    .service-num { font-family: var(--serif); font-size: 0.85rem; color: var(--gold); opacity: 0.6; margin-bottom: 1.5rem; display: block; }
-    .service-card h3 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); margin-bottom: 1rem; line-height: 1.2; }
-    .service-card p { font-size: 0.93rem; line-height: 1.75; }
-    .service-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
-    .tag { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); border: 0.5px solid var(--border); padding: 0.3rem 0.75rem; }
-
-    /* CREDIBILITY */
-    #credibility { background: var(--ink); border-top: 0.5px solid var(--border); }
-    .cred-layout {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: clamp(3rem, 6vw, 7rem); align-items: start;
-    }
-    .cred-intro { font-size: clamp(1.15rem, 2vw, 1.5rem); font-family: var(--serif); font-weight: 300; line-height: 1.6; color: var(--paper); margin-top: 1.2rem; }
-    .cred-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; margin-top: 0.5rem; }
-    .cred-list li {
-      display: flex; gap: 1rem; align-items: flex-start;
-      font-size: 0.95rem; color: var(--paper-dim); line-height: 1.65;
-    }
-    .cred-list li::before {
-      content: '';
-      display: block; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--gold); flex-shrink: 0; margin-top: 0.55em;
-    }
-    .cred-stats {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 1px; background: var(--border); margin-top: 2.5rem;
-    }
-    .cred-stat {
-      background: var(--ink-light); padding: 1.5rem;
-    }
-    .cred-stat h4 {
-      font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 300; color: var(--gold); margin-bottom: 0.3rem;
-    }
-    .cred-stat p { font-size: 0.8rem; letter-spacing: 0.06em; color: var(--paper-mute); }
-
-    /* ABOUT */
-    #about { background: var(--ink-mid); }
-    .about-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(3rem, 6vw, 7rem); align-items: start; }
-    .about-left { position: sticky; top: calc(var(--nav-h) + 2rem); }
-    .about-quote {
-      font-family: var(--serif); font-size: clamp(1.4rem, 2.5vw, 2rem);
-      font-style: italic; font-weight: 300; line-height: 1.4; color: var(--paper);
-      border-left: 1px solid var(--gold); padding-left: 1.5rem;
-      margin-top: 2rem; opacity: 0.85;
-    }
-    .about-right { display: flex; flex-direction: column; gap: 2.5rem; }
-    .about-block h4 { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
-    .about-block p { font-size: 0.97rem; line-height: 1.85; }
-    .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 0.5rem; }
-    .value-item { padding: 1.25rem; border: 0.5px solid var(--border); background: var(--ink-light); }
-    .value-item h5 { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; margin-bottom: 0.4rem; }
-    .value-item p { font-size: 0.85rem; }
-
-    /* WHY */
-    #why { background: var(--ink); border-top: 0.5px solid var(--border); }
-    .why-inner { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border); margin-top: clamp(3rem, 5vw, 4rem); }
-    .why-item { background: var(--ink); padding: clamp(1.8rem, 3vw, 2.5rem); }
-    .why-item h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); margin-bottom: 0.75rem; }
-    .why-item p { font-size: 0.9rem; }
-
-    /* CONTACT */
-    #contact { background: var(--ink-mid); border-top: 0.5px solid var(--border); }
-    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 7rem); align-items: start; }
-    .contact-detail { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.4rem; }
-    .contact-row { display: flex; flex-direction: column; gap: 0.25rem; }
-    .contact-row span:first-child { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
-    .contact-row a, .contact-row span:last-child { font-size: 0.93rem; color: var(--paper-dim); transition: color 0.2s; line-height: 1.6; }
-    .contact-row a:hover { color: var(--paper); }
-
-    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
-    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
-    .form-field label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
-    .form-field input, .form-field textarea, .form-field select {
-      background: var(--ink-light); border: 0.5px solid var(--border);
-      color: var(--paper); font-family: var(--sans); font-size: 0.93rem; font-weight: 300;
-      padding: 0.85rem 1rem; outline: none; transition: border-color 0.25s;
-      -webkit-appearance: none; appearance: none; width: 100%;
-    }
-    .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: rgba(200,169,106,0.5); }
-    .form-field input::placeholder, .form-field textarea::placeholder { color: var(--paper-mute); }
-    .form-field textarea { resize: vertical; min-height: 140px; }
-    .form-field select option { background: var(--ink-mid); }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-
-    .form-submit {
-      display: inline-flex; align-items: center; gap: 0.75rem;
-      background: var(--gold); color: var(--ink); border: none;
-      font-family: var(--sans); font-size: 0.78rem; font-weight: 500;
-      letter-spacing: 0.16em; text-transform: uppercase;
-      padding: 0.95rem 2rem; cursor: pointer;
-      transition: opacity 0.25s, transform 0.25s;
-      margin-top: 0.4rem; align-self: flex-start;
-    }
-    .form-submit:hover { opacity: 0.85; transform: translateY(-1px); }
-    .form-submit svg { width: 14px; height: 14px; }
-
-    .form-confirm { display: none; padding: 2rem; border: 0.5px solid var(--border); background: var(--ink-light); text-align: center; }
-    .form-confirm.show { display: block; }
-    .form-confirm h4 { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.5rem; }
-    .form-confirm p { font-size: 0.9rem; }
-
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .services-layout { grid-template-columns: 1fr; }
-      .cred-layout { grid-template-columns: 1fr; }
-      .about-layout { grid-template-columns: 1fr; }
-      .about-left { position: static; }
-      .why-inner { grid-template-columns: 1fr; }
-      .contact-layout { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .hero-stat-row { flex-wrap: wrap; gap: 1.5rem; }
-    }
-    @media (max-width: 560px) {
-      .values-grid { grid-template-columns: 1fr; }
-      .hero-actions { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
-      .cred-stats { grid-template-columns: 1fr; }
-    }
-  </style>
 </head>
 <body>
 
@@ -252,7 +21,7 @@
     <a href="index.html" class="wordmark">ZINOMA<span>.</span></a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
-      <li><a href="#credibility">Expertise</a></li>
+      <li><a href="#expertise">Expertise</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -265,7 +34,7 @@
   <div class="mobile-menu" id="mobileMenu">
     <ul>
       <li><a href="#services" onclick="closeMobile()">Services</a></li>
-      <li><a href="#credibility" onclick="closeMobile()">Expertise</a></li>
+      <li><a href="#expertise" onclick="closeMobile()">Expertise</a></li>
       <li><a href="#about" onclick="closeMobile()">About</a></li>
       <li><a href="#contact" onclick="closeMobile()">Contact</a></li>
     </ul>
@@ -273,330 +42,217 @@
   </div>
 
   <!-- HERO -->
-  <section id="home">
+  <section id="home" class="hero">
     <div class="hero-bg"></div>
     <div class="hero-grid"></div>
-    <div class="hero-inner">
-      <div class="hero-eyebrow">
-        <div class="hero-eyebrow-line"></div>
-        <span class="section-label">Management Consultancies</span>
+    <div class="container hero-inner">
+      <div class="hero-label reveal-fast">
+        <span class="label-line"></span>
+        <span class="section-label">Dubai, UAE &nbsp;·&nbsp; IFZA Free Zone</span>
       </div>
-      <div class="hero-headline">
-        <h1 class="display">
-          Where strategy<br>
-          meets <em>creative</em><br>
-          ambition.
-        </h1>
-      </div>
-      <p class="hero-sub">
-        Zinoma partners with organisations in the entertainment, media, and creative industries to shape strategy, unlock commercial potential, and build lasting operational foundations.
+      <h1 class="hero-headline reveal-fast" style="animation-delay:0.1s">
+        Commercial strategy<br>for <em>creative businesses.</em>
+      </h1>
+      <p class="hero-sub reveal-fast" style="animation-delay:0.2s">
+        Zinoma helps entertainment, media, and creative companies structure, grow, and monetise their business across markets, partnerships, and operations.
       </p>
-      <div class="hero-actions">
-        <a href="#services" class="btn-primary">Our Services</a>
-        <a href="#contact" class="btn-ghost">Enquire &rarr;</a>
+      <div class="hero-actions reveal-fast" style="animation-delay:0.3s">
+        <a href="#contact" class="btn-primary">Get in touch</a>
+        <a href="#services" class="btn-ghost">Explore services &rarr;</a>
       </div>
-      <div class="hero-stat-row">
-        <div class="hero-stat">
-          <h3>Global</h3>
-          <p>Reach &amp; Perspective</p>
+      <p class="hero-trust reveal-fast" style="animation-delay:0.4s">
+        Built for founders, operators, and creative organisations with international ambition.
+      </p>
+    </div>
+  </section>
+
+  <!-- POSITIONING CARDS -->
+  <section class="positioning">
+    <div class="container">
+      <div class="pos-grid">
+        <div class="pos-card reveal">
+          <span class="pos-num">01</span>
+          <h3>Entertainment &amp; Media</h3>
+          <p>Business support for creative industries where IP, brand, timing, and partnerships matter.</p>
         </div>
-        <div class="hero-stat">
-          <h3>B2B</h3>
-          <p>Partner-Focused</p>
+        <div class="pos-card reveal">
+          <span class="pos-num">02</span>
+          <h3>Commercial Growth</h3>
+          <p>Clearer positioning, partner logic, and monetisation paths.</p>
         </div>
-        <div class="hero-stat">
-          <h3>Creative</h3>
-          <p>Industry Specialists</p>
+        <div class="pos-card reveal">
+          <span class="pos-num">03</span>
+          <h3>International Execution</h3>
+          <p>Support for cross-border growth, market entry, and operational structure.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee-strip">
-    <div class="marquee-inner" aria-hidden="true">
-      <span class="marquee-item">Strategy Consulting <span class="marquee-dot"></span></span>
-      <span class="marquee-item">Commercial Management <span class="marquee-dot"></span></span>
-      <span class="marquee-item">Business Development <span class="marquee-dot"></span></span>
-      <span class="marquee-item">IP Management <span class="marquee-dot"></span></span>
-      <span class="marquee-item">Operational Support <span class="marquee-dot"></span></span>
-      <span class="marquee-item">Digital Media <span class="marquee-dot"></span></span>
-      <span class="marquee-item">Entertainment Sector <span class="marquee-dot"></span></span>
-      <span class="marquee-item">Creative Industries <span class="marquee-dot"></span></span>
-      <span class="marquee-item">Strategy Consulting <span class="marquee-dot"></span></span>
-      <span class="marquee-item">Commercial Management <span class="marquee-dot"></span></span>
-      <span class="marquee-item">Business Development <span class="marquee-dot"></span></span>
-      <span class="marquee-item">IP Management <span class="marquee-dot"></span></span>
-      <span class="marquee-item">Operational Support <span class="marquee-dot"></span></span>
-      <span class="marquee-item">Digital Media <span class="marquee-dot"></span></span>
-      <span class="marquee-item">Entertainment Sector <span class="marquee-dot"></span></span>
-      <span class="marquee-item">Creative Industries <span class="marquee-dot"></span></span>
-    </div>
-  </div>
-
   <!-- SERVICES -->
-  <section id="services">
+  <section id="services" class="services">
     <div class="container">
       <div class="section-head reveal">
-        <span class="section-label">What We Do</span>
-        <h2 class="section-title">A full spectrum of<br><em>consultancy services</em></h2>
-        <p style="max-width:520px;">We work across the full business lifecycle: from early-stage positioning through to operational maturity, with a consistent focus on sustainable, strategic growth.</p>
+        <span class="section-label">Services</span>
+        <h2 class="section-title">What we do</h2>
       </div>
-    </div>
-    <div class="container" style="padding-top:0">
-      <div class="services-layout">
+      <div class="services-grid">
 
         <div class="service-card reveal">
           <span class="service-num">01</span>
-          <h3>Strategy &amp; Advisory</h3>
-          <p>We help organisations define where they are going and how to get there. From market positioning and competitive analysis to long-term growth frameworks, our strategic advisory work is grounded in deep sector knowledge and practical commercial experience.</p>
-          <div class="service-tags">
-            <span class="tag">Market Entry</span>
-            <span class="tag">Competitive Analysis</span>
-            <span class="tag">Growth Planning</span>
-            <span class="tag">Positioning</span>
-          </div>
+          <h3>Strategy &amp; Positioning</h3>
+          <p>Clarify market position, business model, and growth direction.</p>
         </div>
 
         <div class="service-card reveal">
           <span class="service-num">02</span>
-          <h3>Commercial Management</h3>
-          <p>End-to-end commercial oversight for media assets, rights portfolios, and intellectual property. We structure deals, manage commercial relationships, and ensure your assets deliver consistent, measurable returns in line with your strategic objectives.</p>
-          <div class="service-tags">
-            <span class="tag">Rights Management</span>
-            <span class="tag">Deal Structuring</span>
-            <span class="tag">IP Strategy</span>
-            <span class="tag">Revenue Optimisation</span>
-          </div>
+          <h3>Commercial Partnerships</h3>
+          <p>Support outreach, partner preparation, and deal logic.</p>
         </div>
 
         <div class="service-card reveal">
           <span class="service-num">03</span>
-          <h3>Business Development</h3>
-          <p>We identify and activate growth opportunities across new markets, distribution channels, strategic partnerships, and platform relationships. Our approach is disciplined and outcome-focused: turning potential into concrete, measurable results.</p>
-          <div class="service-tags">
-            <span class="tag">Partnership Development</span>
-            <span class="tag">Platform Relations</span>
-            <span class="tag">Distribution</span>
-            <span class="tag">Market Expansion</span>
-          </div>
+          <h3>Business Operations</h3>
+          <p>Build cleaner workflows, decision structures, and execution systems.</p>
         </div>
 
         <div class="service-card reveal">
           <span class="service-num">04</span>
-          <h3>Operational Support</h3>
-          <p>Strong strategy requires strong execution. We provide hands-on operational support: structuring teams, aligning processes, and building the internal infrastructure that allows creative businesses to scale efficiently and with confidence.</p>
-          <div class="service-tags">
-            <span class="tag">Process Design</span>
-            <span class="tag">Team Structure</span>
-            <span class="tag">Scale Readiness</span>
-            <span class="tag">Governance</span>
-          </div>
+          <h3>Market Expansion</h3>
+          <p>Prepare companies for international opportunities and cross-border growth.</p>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- CREDIBILITY / EXPERTISE -->
-  <section id="credibility">
+  <!-- EXPERTISE -->
+  <section id="expertise" class="expertise">
     <div class="container">
-      <div class="cred-layout">
-
-        <div class="reveal">
-          <span class="section-label">Our Expertise</span>
-          <p class="cred-intro">Sector-specific knowledge, applied with commercial rigour across every engagement.</p>
-          <div class="cred-stats">
-            <div class="cred-stat">
-              <h4>IFZA</h4>
-              <p>Registered Free Zone Entity</p>
+      <div class="expertise-inner reveal">
+        <div class="expertise-left">
+          <span class="section-label">Operating Context</span>
+          <h2 class="section-title" style="margin-top:0.75rem;">Where we<br><em>operate</em></h2>
+          <p class="expertise-sub">Sector-specific knowledge applied with commercial discipline across every engagement.</p>
+        </div>
+        <div class="expertise-right">
+          <div class="tag-grid">
+            <div class="exp-tag">
+              <span class="exp-tag-title">IFZA</span>
+              <span class="exp-tag-sub">Registered Free Zone Entity</span>
             </div>
-            <div class="cred-stat">
-              <h4>FZCO</h4>
-              <p>Free Zone Company Structure</p>
+            <div class="exp-tag">
+              <span class="exp-tag-title">FZCO</span>
+              <span class="exp-tag-sub">Free Zone Company Structure</span>
             </div>
-            <div class="cred-stat">
-              <h4>B2B</h4>
-              <p>Enterprise and Partner Focus</p>
+            <div class="exp-tag">
+              <span class="exp-tag-title">B2B</span>
+              <span class="exp-tag-sub">Enterprise &amp; Partner Focus</span>
             </div>
-            <div class="cred-stat">
-              <h4>Global</h4>
-              <p>International Reach</p>
+            <div class="exp-tag">
+              <span class="exp-tag-title">Global</span>
+              <span class="exp-tag-sub">International Reach</span>
             </div>
           </div>
         </div>
-
-        <div class="reveal">
-          <h3 style="font-family:var(--serif);font-size:clamp(1.5rem,2.5vw,2rem);font-weight:300;margin-bottom:1.5rem;line-height:1.3;">What sets our practice apart</h3>
-          <ul class="cred-list">
-            <li>Dedicated focus on the entertainment, media, and creative industries: we do not operate as generalists. Every engagement benefits from accumulated sector knowledge built over years of active practice.</li>
-            <li>Registered and operating from Dubai, UAE within the IFZA Free Zone: a regulated business environment that supports transparent, compliant commercial operations at an international standard.</li>
-            <li>Fluency across both creative and commercial disciplines: we bridge the gap between artistic and organisational objectives, translating strategy into outcomes that are operationally deliverable.</li>
-            <li>Structured approach to intellectual property and rights management: we understand how media assets are valued, licenced, and commercialised across different markets and platforms.</li>
-            <li>Direct access to decision-makers: our engagements are conducted at a senior level, ensuring that counsel is applied where it has the most impact.</li>
-            <li>Confidentiality and discretion as standard: all client engagements are conducted under strict confidentiality, with no public attribution unless expressly agreed.</li>
-          </ul>
-        </div>
-
       </div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section id="about">
+  <section id="about" class="about">
     <div class="container">
-      <div class="about-layout">
-
+      <div class="about-inner">
         <div class="about-left reveal">
-          <span class="section-label">About Zinoma</span>
-          <blockquote class="about-quote">
-            "Built for the business of creativity."
-          </blockquote>
+          <span class="section-label">About</span>
+          <h2 class="section-title" style="margin-top:0.75rem;">Built for the business<br>side of <em>creativity.</em></h2>
         </div>
-
-        <div class="about-right">
-          <div class="about-block reveal">
-            <h4>Our Story</h4>
-            <p>Zinoma Management Consultancies was established to address a clear gap in the market: the need for a consultancy with genuine expertise at the intersection of business rigour and creative enterprise. Incorporated as Zinoma Management Consultancies FZCO within the IFZA Free Zone in Dubai, UAE, the company operates internationally across the entertainment and digital media sectors, advising partners and organisations at every stage of their development.</p>
-          </div>
-
-          <div class="about-block reveal">
-            <h4>Our Vision</h4>
-            <p>We believe that organisations operating in the creative industries deserve the same quality of strategic counsel as those in any other sector. Our vision is to serve as the trusted long-term partner for businesses navigating the commercial complexities of media, entertainment, and content: globally, and with the nuance those environments demand. We measure success not by the volume of engagements we take on, but by the depth of impact we deliver in each one.</p>
-          </div>
-
-          <div class="about-block reveal">
-            <h4>Our Structure</h4>
-            <p>We operate as a lean, senior-led practice. Engagements are handled directly by experienced practitioners rather than delegated to junior teams. This structure ensures consistency, accountability, and a level of attention that larger consultancies are rarely able to provide. We take on a limited number of active engagements at any one time to preserve the quality of our work.</p>
-          </div>
-
-          <div class="about-block reveal">
-            <h4>Our Values</h4>
-            <div class="values-grid">
-              <div class="value-item">
-                <h5>Clarity</h5>
-                <p>We cut through complexity to give clear, actionable guidance without unnecessary qualification.</p>
-              </div>
-              <div class="value-item">
-                <h5>Integrity</h5>
-                <p>We advise in the genuine interests of those we work with, not in the interests of extending engagements.</p>
-              </div>
-              <div class="value-item">
-                <h5>Precision</h5>
-                <p>Every engagement is specific, focused, and oriented toward defined outcomes rather than open-ended process.</p>
-              </div>
-              <div class="value-item">
-                <h5>Ambition</h5>
-                <p>We are only satisfied when our partners achieve meaningful, measurable growth in their chosen direction.</p>
-              </div>
-            </div>
+        <div class="about-right reveal">
+          <p class="about-body">Zinoma Management Consultancies supports creative and commercial organisations that need structure, clarity, and execution support. We help turn ambition into clearer decisions, stronger partnerships, and more focused growth.</p>
+          <div class="values-row">
+            <div class="value-pill">Clarity</div>
+            <div class="value-pill">Integrity</div>
+            <div class="value-pill">Precision</div>
+            <div class="value-pill">Ambition</div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
   <!-- WHY ZINOMA -->
-  <section id="why">
+  <section class="why">
     <div class="container">
-      <div class="section-head reveal">
-        <span class="section-label">Our Approach</span>
-        <h2 class="section-title">Why organisations<br>choose <em>Zinoma</em></h2>
-      </div>
-    </div>
-    <div class="container" style="padding-top:0">
-      <div class="why-inner">
-        <div class="why-item reveal">
-          <h3>Sector Depth</h3>
-          <p>We operate exclusively within the creative industries and digital media space. That focus means our counsel is informed, contextual, and practically relevant: not generic advice repurposed from other sectors.</p>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <h3>Sector Understanding</h3>
+          <p>We understand creative industries where brand, IP, partnerships, and timing matter.</p>
         </div>
-        <div class="why-item reveal">
-          <h3>Commercial Fluency</h3>
-          <p>From structuring IP arrangements to navigating platform economics, we speak both the creative and commercial languages fluently, bridging the gap that frequently costs organisations in terms of missed opportunities and poor deal outcomes.</p>
+        <div class="why-card reveal">
+          <h3>Commercial Discipline</h3>
+          <p>We translate ambition into priorities, partner logic, and execution plans.</p>
         </div>
-        <div class="why-item reveal">
+        <div class="why-card reveal">
           <h3>International Perspective</h3>
-          <p>Headquartered in one of the world's most dynamic business hubs and operating across international markets, we bring a genuinely global outlook to every engagement without losing sight of ground-level commercial realities.</p>
+          <p>We support companies working across markets, cultures, and business environments.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
+  <section id="contact" class="contact">
     <div class="container">
       <div class="contact-layout">
 
         <div class="contact-left reveal">
-          <span class="section-label">Get in Touch</span>
-          <h2 class="section-title">Let's discuss<br><em>your goals</em></h2>
-          <p>Whether you are exploring a new market, restructuring commercially, or simply want to understand what is possible, we welcome the conversation.</p>
-          <div class="contact-detail">
-            <div class="contact-row">
-              <span>Email</span>
+          <span class="section-label">Contact</span>
+          <h2 class="section-title" style="margin-top:0.75rem;">Let's discuss where<br><em>Zinoma can help.</em></h2>
+          <p class="contact-sub">Share your goals and we'll respond with the most relevant next step.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
               <a href="mailto:contact@zinoma-mcs.com">contact@zinoma-mcs.com</a>
             </div>
-            <div class="contact-row">
-              <span>Telephone</span>
+            <div class="contact-item">
+              <span class="contact-label">Tel</span>
               <a href="tel:+971507332382">+971 50 733 2382</a>
             </div>
-            <div class="contact-row">
-              <span>Address</span>
-              <span>IFZA Business Park, Building A1<br>Dubai Digital Park, Dubai Silicon Oasis<br>Dubai, UAE, PO Box 342001</span>
-            </div>
-            <div class="contact-row">
-              <span>Registered Entity</span>
-              <span>Zinoma Management Consultancies FZCO</span>
+            <div class="contact-item">
+              <span class="contact-label">Address</span>
+              <span>IFZA Business Park, Building A1<br>Dubai Digital Park, Dubai Silicon Oasis<br>Dubai, UAE &nbsp; PO Box 342001</span>
             </div>
           </div>
         </div>
 
         <div class="contact-right reveal">
-          <form class="contact-form" id="contactForm" novalidate>
+          <form id="contactForm" class="contact-form" novalidate>
             <div class="form-row">
               <div class="form-field">
-                <label for="fname">First Name</label>
-                <input type="text" id="fname" name="fname" placeholder="First name" required />
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required />
               </div>
               <div class="form-field">
-                <label for="lname">Last Name</label>
-                <input type="text" id="lname" name="lname" placeholder="Last name" required />
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required />
               </div>
             </div>
             <div class="form-field">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" placeholder="your@email.com" required />
-            </div>
-            <div class="form-field">
-              <label for="company">Company / Organisation</label>
+              <label for="company">Company</label>
               <input type="text" id="company" name="company" placeholder="Company name" />
             </div>
             <div class="form-field">
-              <label for="topic">Area of Interest</label>
-              <select id="topic" name="topic">
-                <option value="" disabled selected>Select a service area</option>
-                <option>Strategy &amp; Advisory</option>
-                <option>Commercial Management</option>
-                <option>Business Development</option>
-                <option>Operational Support</option>
-                <option>General Enquiry</option>
-              </select>
-            </div>
-            <div class="form-field">
               <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Tell us about your project or enquiry..."></textarea>
+              <textarea id="message" name="message" placeholder="Share your goals or describe your situation..." required></textarea>
             </div>
             <button type="submit" class="form-submit">
-              Send Enquiry
-              <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              Send message
+              <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </form>
           <div class="form-confirm" id="formConfirm">
             <h4>Message received.</h4>
-            <p>Thank you for reaching out. A member of the Zinoma team will be in contact shortly.</p>
+            <p>We'll respond with the most relevant next step shortly.</p>
           </div>
         </div>
 
@@ -606,26 +262,23 @@
 
   <!-- FOOTER -->
   <footer>
-    <div class="footer-inner">
+    <div class="container footer-inner">
       <div class="footer-left">
         <div class="footer-wordmark">ZINOMA<span>.</span></div>
-        <div class="footer-sub">Management Consultancies</div>
+        <div class="footer-sub">Management Consultancies FZCO</div>
       </div>
       <ul class="footer-nav">
         <li><a href="#services">Services</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="privacy.html">Privacy Policy</a></li>
-        <li><a href="terms.html">Terms of Use</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
       </ul>
     </div>
-    <div class="footer-bottom">
+    <div class="container footer-bottom">
       <p class="footer-legal">
-        &copy; <span id="year"></span> Zinoma Management Consultancies FZCO. All rights reserved.<br>
+        &copy; <span id="year"></span> Zinoma Management Consultancies FZCO. All rights reserved.
         Registered in the IFZA Free Zone, Dubai, UAE. PO Box 342001.
-      </p>
-      <p class="footer-legal" style="text-align:right;">
-        zinoma-mcs.com
       </p>
     </div>
   </footer>
@@ -644,51 +297,38 @@
       mob.classList.remove('open');
     }
 
-    const reveals = document.querySelectorAll('.reveal');
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 40
+        ? 'rgba(12,12,10,0.97)'
+        : 'rgba(12,12,10,0.85)';
+    }, { passive: true });
+
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
+      entries.forEach(e => {
         if (e.isIntersecting) {
           const siblings = [...e.target.parentElement.querySelectorAll('.reveal')];
-          const idx = siblings.indexOf(e.target);
-          e.target.style.transitionDelay = `${idx * 80}ms`;
+          e.target.style.transitionDelay = `${siblings.indexOf(e.target) * 70}ms`;
           e.target.classList.add('visible');
           observer.unobserve(e.target);
         }
       });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => observer.observe(el));
-
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.style.background = window.scrollY > 40
-        ? 'rgba(12,12,10,0.96)'
-        : 'rgba(12,12,10,0.82)';
-    });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
     document.getElementById('contactForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      const fname = this.fname.value.trim();
-      const lname = this.lname.value.trim();
+      const name = this.name.value.trim();
       const email = this.email.value.trim();
       const company = this.company.value.trim();
-      const topic = this.topic.value;
       const message = this.message.value.trim();
-
-      if (!fname || !email || !message) {
-        alert('Please fill in the required fields: First Name, Email, and Message.');
+      if (!name || !email || !message) {
+        alert('Please fill in Name, Email, and Message.');
         return;
       }
-
-      const subject = encodeURIComponent('Enquiry: ' + (topic || 'General') + ' from ' + fname + ' ' + lname);
-      const body = encodeURIComponent(
-        'Name: ' + fname + ' ' + lname +
-        '\nEmail: ' + email +
-        '\nCompany: ' + company +
-        '\nArea: ' + topic +
-        '\n\nMessage:\n' + message
-      );
+      const subject = encodeURIComponent('Enquiry from ' + name + (company ? ' (' + company + ')' : ''));
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nCompany: ' + company + '\n\n' + message);
       window.location.href = 'mailto:contact@zinoma-mcs.com?subject=' + subject + '&body=' + body;
-
       this.style.display = 'none';
       document.getElementById('formConfirm').classList.add('show');
     });
